@@ -1,69 +1,56 @@
-import re
-import unicodedata
+import string
 
-# Digital root function
-def digital_root(n):
-    """Calculate the digital root of an integer using 1-9 modular reduction."""
+# Define the English alphabet mapping to digital roots (1-9)
+ENGLISH_MAPPING = {
+    'a': 1, 'b': 2, 'c': 3, 'd': 4, 'e': 5, 'f': 6, 'g': 7, 'h': 8, 'i': 9,
+    'j': 1, 'k': 2, 'l': 3, 'm': 4, 'n': 5, 'o': 6, 'p': 7, 'q': 8, 'r': 9,
+    's': 1, 't': 2, 'u': 3, 'v': 4, 'w': 5, 'x': 6, 'y': 7, 'z': 8
+}
+
+# Define the Hebrew alphabet mapping to digital roots (1-9)
+HEBREW_MAPPING = {
+    'א': 1, 'ב': 2, 'ג': 3, 'ד': 4, 'ה': 5, 'ו': 6, 'ז': 7, 'ח': 8, 'ט': 9,
+    'י': 1, 'כ': 2, 'ל': 3, 'מ': 4, 'נ': 5, 'ס': 6, 'ע': 7, 'פ': 8, 'צ': 9,
+    'ק': 1, 'ר': 2, 'ש': 3, 'ת': 4, 'ך': 5, 'ם': 6, 'ן': 7, 'ף': 8, 'ץ': 9
+}
+
+def get_digital_root(n):
+    """Calculate the digital root of an integer."""
     if n == 0:
         return 0
     return 1 + (n - 1) % 9
 
-# Function to map any character to a numeric value using Unicode code points
-def char_to_value(char):
-    """
-    Map a character to a 1-9 value.
-    Uses traditional 1-9 mapping for English letters,
-    and Unicode code point digital roots for all other languages.
-    """
-    # Normalize character to handle accents and diacritics
-    normalized = unicodedata.normalize('NFD', char)
-    # Filter out non-spacing marks (accents)
-    clean_char = "".join([c for c in normalized if unicodedata.category(c) != 'Mn'])
-    
-    if not clean_char:
-        return 0
-        
-    # For standard English letters, use traditional 1-9 mapping
-    if clean_char.lower() in 'abcdefghijklmnopqrstuvwxyz':
-        val = ord(clean_char.lower()) - 96
-        return (val - 1) % 9 + 1
-        
-    # For other languages, use Unicode code point reduced to 1-9
-    return digital_root(ord(clean_char))
-
-# Function to classify a word into A, B, or C
-def classify_word(word):
-    """Classify a word into A, B, or C based on its digital root sum."""
-    # Remove punctuation
-    word_clean = re.sub(r'[^\w\s]', '', word)
+def classify_word(word, mapping):
+    """Classify a word into A, B, or C based on its digital root."""
+    word_clean = ''.join(char for char in word.lower() if char in mapping)
     if not word_clean:
         return None
-        
-    # Calculate sum of character values
-    char_values = [char_to_value(c) for c in word_clean]
-    word_sum = sum(char_values)
-    root = digital_root(word_sum)
     
-    # Classification rules
-    if root in [3, 6, 9]:
-        return 'A'  # Symbolic / Spiritual
-    elif root in [1, 4, 7]:
-        return 'B'  # Emotional / Relational
-    elif root in [2, 5, 8]:
-        return 'C'  # Physical / Action-oriented
+    total_value = sum(mapping[char] for char in word_clean)
+    digital_root = get_digital_root(total_value)
+    
+    if digital_root in [3, 6, 9]:
+        return 'A'
+    elif digital_root in [1, 4, 7]:
+        return 'B'
+    elif digital_root in [2, 5, 8]:
+        return 'C'
     return None
 
-# Function to process a sentence and return classification counts
-def process_sentence(sentence):
-    """Process a sentence and return word classifications and category counts."""
-    words = sentence.split()
-    results = {'A': 0, 'B': 0, 'C': 0}
-    word_details = []
+def process_text(text, mapping):
+    """Process text and return classified words and counts."""
+    # Remove punctuation
+    translator = str.maketrans('', '', string.punctuation)
+    clean_text = text.translate(translator)
+    
+    words = clean_text.split()
+    classified_words = []
+    counts = {'A': 0, 'B': 0, 'C': 0}
     
     for word in words:
-        category = classify_word(word)
+        category = classify_word(word, mapping)
         if category:
-            results[category] += 1
-            word_details.append((word, category))
+            classified_words.append((word, category))
+            counts[category] += 1
             
-    return results, word_details
+    return classified_words, counts
