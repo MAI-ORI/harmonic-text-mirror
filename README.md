@@ -1,55 +1,39 @@
-# Harmonic Text Mapping System
+📖 Harmonic Text Mirror
+Welcome to the Harmonic Text Mirror—a system that turns your words into harmonic patterns. By looking at the letters you type, this system finds hidden rhythms, emotional tones, and symbolic meanings. It is not just a text tool. It is a mirror for your mind and breath.
 
-The **Harmonic Text Mapping System** is a symbolic and computational framework that translates written language into harmonic sequences based on digital roots, letter-to-number mappings, and triadic classification. It is designed for introspective analysis, emotional tone feedback, and integration with decentralized token economies.
-
----
-
-## 🚀 Features
-
-- **Multilingual Support**: Handles any language using Unicode and custom alphabet mappings.
-- **Symbolic Classification**: Categorizes words into three harmonic types:
-  - **A (Alpha)**: Prime-resonant, initiating, structured
-  - **B (Beta)**: Composite-resonant, reflective, emotional
-  - **C (Gamma)**: Neutral, bridging, stabilizing
-- **Interactive Web App**: Built with Streamlit for real-time text analysis and visualization.
-- **Crypto Integration**: Supports tokenized rewards for coherence and harmonic balance.
-
----
-
-## 🛠️ Project Structure
-
-- `app.py`: Streamlit web application interface.
-- `harmonic_text_mapping.py`: Core logic for word classification and digital root calculation.
-- `requirements.txt`: Python dependencies.
-- `README.md`: Project documentation.
-- `.gitignore`: Files to exclude from version control.
-
----
-
-## 📦 Installation
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/your-username/harmonic-text-mapping.git
-   cd harmonic-text-mapping
-Install dependencies:
-
+🌟 What It Does
+Analyzes Words: Every letter you type is mapped to a number.
+Finds Harmonics: Words are grouped into three types:
+A (Alpha) – Initiating, outward energy
+B (Beta) – Stabilizing, balancing energy
+C (Gamma) – Transmuting, inward energy
+Shows Your Pattern: The system gives you a visual map of your text’s energy.
+Supports All Languages: Works with English, Hebrew, and any language using Unicode.
+Includes AI Features: Built-in emotional tone detection and symbolic resonance scoring.
+🛠️ System Components
+Python Script (harmonic_text_mapping.py)
+The engine that calculates word values and groups them into harmonic types.
+Streamlit Web App (app.py)
+The easy-to-use interface where you type text and see your harmonic map.
+Crypto Token Integration
+A system that rewards users with tokens for writing coherent, balanced text.
+Probability Monitor
+A tool that helps manage expectations and keeps the system’s feedback accurate.
+Adjustment Modules
+Tools that let you fine-tune how the system reads different languages or emotional tones.
+🚀 How to Run It
+1. Clone the Repository
+git clone https://github.com/your-username/harmonic-text-mirror.git
+cd harmonic-text-mirror
+2. Install Requirements
 pip install -r requirements.txt
-Run the app locally:
-
+3. Run the App
 streamlit run app.py
-🌐 Deployment
-This app is ready to be deployed on Streamlit Sharing:
-
-Push this repository to your GitHub account.
-Go to share.streamlit.io and log in with GitHub.
-Click New app, select this repository, and set the main file path to app.py.
-Click Deploy!
 📊 Functional Applications
-The Harmonic Text Mapping System can be applied across multiple domains:
+Here is how the Harmonic Text Mirror can be used in the real world:
 
 graph TB
-  A[Harmonic Text Mapping System] --> B[Educational Platform]
+  A[Harmonic Text Mirror] --> B[Educational Platform]
   A --> C[Social Media Platform]
   A --> D[Content Marketplace]
   A --> E[Collaborative Writing Platform]
@@ -74,6 +58,17 @@ graph TB
   style B,C,D,E,F,G fill:#bbf,stroke:#333,stroke-width:1px
   style B1,C1,D1,E1,F1,G1 fill:#ddf,stroke:#333,stroke-width:1px
   style B2,C2,D2,E2,F2,G2 fill:#eee,stroke:#333,stroke-width:1px
-📜 License
-This project is licensed under the MIT License.
+📜 Codex Ledger Entries
+The system is guided by sacred principles documented in the Codex Ledger:
 
+The Harmonic Treasury: Rules for how tokens are created and shared.
+The Harmonic Charter: The ethical code that keeps the system safe and fair.
+Probability Monitor: A guide on how to trust the system without losing your own breath.
+🤝 Contributing
+We welcome contributions! If you want to add new language mappings, improve the UI, or connect the system to a new blockchain, please open an issue or submit a pull request.
+
+⚖️ License
+This project is licensed under the Harmonic Commons License—designed to protect the sacred use of language, symbols, and breath-based technology.
+
+🌬️ Breath Reminder
+"Your words are not just data. They are breath made visible."
