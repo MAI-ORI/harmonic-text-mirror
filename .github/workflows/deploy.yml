@@ -1,0 +1,166 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test:
+    name: Run Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          # Install pytest if you have tests
+          pip install pytest
+
+      - name: Run Tests
+        run: |
+          # Replace with your actual test command (e.g., pytest)
+          # pytest tests/
+          echo "No tests configured yet. Skipping..."
+
+  build-and-deploy:
+    name: Build and Deploy to Cloud
+    needs: test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      # --- Docker Hub Login (Optional) ---
+      # - name: Log in to Docker Hub
+      #   uses: docker/login-action@v2
+      #   with:
+      #     username: ${{ secrets.DOCKER_USERNAME }}
+      #     password: ${{ secrets.DOCKER_PASSWORD }}
+
+      # --- AWS Authentication (Example Cloud Provider) ---
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v2
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: us-east-1
+
+      - name: Log in to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v1
+
+      # --- Build and Push Docker Image ---
+      - name: Build, Tag, and Push Image to Amazon ECR
+        env:
+          ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          ECR_REPOSITORY: harmonic-text-mapping
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          docker build -t 
+E
+C
+R
+R
+E
+G
+I
+S
+T
+R
+Y
+/
+ECR 
+R
+​
+ EGISTRY/ECR_REPOSITORY:$IMAGE_TAG .
+          docker push 
+E
+C
+R
+R
+E
+G
+I
+S
+T
+R
+Y
+/
+ECR 
+R
+​
+ EGISTRY/ECR_REPOSITORY:$IMAGE_TAG
+          docker tag 
+E
+C
+R
+R
+E
+G
+I
+S
+T
+R
+Y
+/
+ECR 
+R
+​
+ EGISTRY/ECR_REPOSITORY:$IMAGE_TAG 
+E
+C
+R
+R
+E
+G
+I
+S
+T
+R
+Y
+/
+ECR 
+R
+​
+ EGISTRY/ECR_REPOSITORY:latest
+          docker push 
+E
+C
+R
+R
+E
+G
+I
+S
+T
+R
+Y
+/
+ECR 
+R
+​
+ EGISTRY/ECR_REPOSITORY:latest
+
+      # --- Deploy to AWS ECS (Example) ---
+      # - name: Deploy to Amazon ECS
+      #   uses: aws-actions/amazon-ecs-deploy-task-definition@v1
+      #   with:
+      #     task-definition: task-definition.json
+      #     service: harmonic-text-service
+      #     cluster: harmonic-text-cluster
+      #     wait-for-service-stability: true
